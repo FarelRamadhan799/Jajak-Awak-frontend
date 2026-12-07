@@ -15,6 +15,8 @@ import {
   ShieldCheck,
   Menu,
   X,
+  Mars,
+  Venus,
 } from 'lucide-react';
 
 interface ActivityOption {
@@ -47,21 +49,21 @@ const ACTIVITY_OPTIONS: ActivityOption[] = [
     value: 1.375,
     code: 'light',
     label: 'Aktivitas Ringan',
-    desc: '1-3x/minggu',
+    desc: '1-2x/minggu',
     icon: 'walk',
   },
   {
     value: 1.55,
     code: 'moderate',
     label: 'Aktivitas Sedang',
-    desc: '3-5x/minggu',
+    desc: '3-4x/minggu',
     icon: 'run',
   },
   {
     value: 1.725,
     code: 'active',
     label: 'Aktivitas Berat',
-    desc: '6-7x/minggu',
+    desc: '5-6x/minggu',
     icon: 'dumbbell',
   },
 ];
@@ -186,8 +188,8 @@ export default function ProfilePage() {
           if (profileData.weight || profileData.weight_kg) {
             setWeight(String(profileData.weight || profileData.weight_kg));
           }
-          if (profileData.date_of_birth || profileData.dob || profileData.birth_date) {
-            setDob(profileData.date_of_birth || profileData.dob || profileData.birth_date);
+          if (profileData.birthdate || profileData.date_of_birth || profileData.dob || profileData.birth_date) {
+            setDob(profileData.birthdate || profileData.date_of_birth || profileData.dob || profileData.birth_date);
           }
           if (profileData.activity_level || profileData.activity_multiplier) {
             const act = profileData.activity_level ?? profileData.activity_multiplier;
@@ -305,7 +307,7 @@ export default function ProfilePage() {
       gender: gender === 'Pria' ? 'M' : 'F',
       height: parseFloat(height),
       weight: parseFloat(weight),
-      date_of_birth: dob,
+      birthdate: dob,
       activity_level: activeOption.code,
       activity_multiplier: activityMultiplier,
       goal: selectedGoal.code,
@@ -600,9 +602,7 @@ export default function ProfilePage() {
                           : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 active:bg-slate-50'
                       }`}
                     >
-                      <svg className="w-5 h-5" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-                        <path d="M800-800v240h-80v-103L561-505q19 28 29 59.5t10 65.5q0 92-64 156t-156 64q-92 0-156-64t-64-156q0-92 64-156t156-64q33 0 65 9.5t59 29.5l159-159H560v-80h240ZM380-520q-58 0-99 41t-41 99q0 58 41 99t99 41q58 0 99-41t41-99q0-58-41-99t-99-41Z" />
-                      </svg>
+                      <Mars className="w-5 h-5" aria-hidden="true" />
                       <span>Pria</span>
                     </button>
 
@@ -617,9 +617,7 @@ export default function ProfilePage() {
                           : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 active:bg-slate-50'
                       }`}
                     >
-                      <svg className="w-5 h-5" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true">
-                        <path d="M440-120v-80h80v-80h80v-84q-79-14-129.5-75.5T260-582q0-91 64.5-154.5T480-800q91 0 155.5 63.5T700-582q0 81-50.5 142.5T520-364v84h80v80h-80v80h-80Zm40-320q58 0 99-41t41-99q0-58-41-99t-99-41q-58 0-99 41t-41 99q0 58 41 99t99 41Z" />
-                      </svg>
+                      <Venus className="w-5 h-5" aria-hidden="true" />
                       <span>Wanita</span>
                     </button>
                   </div>
@@ -674,7 +672,7 @@ export default function ProfilePage() {
                   <input
                     type="date"
                     value={dob}
-                    max={new Date().toISOString().split('T')[0]}
+                    max={new Date().toLocaleDateString('en-CA')}
                     onChange={(e) => setDob(e.target.value)}
                     required
                     className="w-full rounded-xl border border-slate-200 bg-slate-100 px-2.5 py-3 sm:py-2.5 text-base sm:text-sm text-slate-900 focus:border-indigo-600 focus:bg-white outline-none transition-colors"
